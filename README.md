@@ -96,6 +96,10 @@ bench --site <site> set-config allow_tests true
 bench --site <site> run-tests --app frappe_helcim
 ```
 
+Helcim is faked in every test, so no Helcim account is needed. On a site that also has ERPNext installed, the
+suite additionally runs end to end against real Sales Invoices, Payment Requests and Payment Entries
+(`frappe_helcim/tests/test_erpnext.py`); those tests are skipped elsewhere.
+
 ## License
 
 MIT

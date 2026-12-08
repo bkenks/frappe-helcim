@@ -69,7 +69,7 @@ class TestReconcile(HelcimTestCase):
 	# Autopay
 
 	def unanswered_charge(self, minutes_ago=30):
-		request = self.new_request(description=utils.AUTOPAY)
+		request = self.new_request(kind=utils.AUTOPAY)
 		request.db_set("error", "No response from Helcim: timed out")
 		self.age(request, minutes=minutes_ago)
 

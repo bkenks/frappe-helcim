@@ -73,8 +73,9 @@ class HelcimTestCase(IntegrationTestCase):
 		details.update(overrides)
 		return details
 
-	def new_request(self, description=utils.CHECKOUT, **overrides):
-		request = checkout.create_request(self.details(**overrides), description)
+	def new_request(self, kind=utils.CHECKOUT, **overrides):
+		"""A committed Integration Request. `overrides` change the payment details."""
+		request = checkout.create_request(self.details(**overrides), kind)
 		frappe.db.commit()
 		return request
 

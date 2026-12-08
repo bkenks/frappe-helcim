@@ -16,7 +16,15 @@ frappe.ready(() => {
 	function show_message(text, is_error) {
 		message.textContent = text;
 		message.className = "mt-3 mb-0 " + (is_error ? "text-danger" : "text-muted");
-		message.hidden = !text;
+	}
+
+	// frappe.call has already put the server's own explanation, if it gave one, into the message element
+	// (the `error_msg` option). The fallback covers failures that never reached the server's code.
+	function show_failure(fallback) {
+		if (!message.textContent.trim()) {
+			message.textContent = fallback;
+		}
+		message.className = "mt-3 mb-0 text-danger";
 	}
 
 	function set_busy(busy, label) {
@@ -55,6 +63,7 @@ frappe.ready(() => {
 			method: "frappe_helcim.checkout.start_checkout",
 			type: "POST",
 			args: { token: token, save_card: save_card && save_card.checked ? 1 : 0 },
+			error_msg: "#helcim-message",
 			callback: (r) => {
 				if (r.exc) {
 					return;
@@ -70,11 +79,16 @@ frappe.ready(() => {
 				}
 				checkout_token = result.checkout_token;
 				appendHelcimPayIframe(checkout_token);
+				// Helcim's script only logs to the console when it will not open the form.
+				if (!document.getElementById("helcimPayIframe")) {
+					set_busy(false);
+					show_message(__("The payment form could not be opened. Please try again."), true);
+				}
 			},
 		}).fail(() => {
 			// Covers every failure. frappe.call's own `error` option only runs for validation errors.
 			set_busy(false);
-			show_message(__("The payment could not be started. Please try again in a few minutes."), true);
+			show_failure(__("The payment could not be started. Please try again in a few minutes."));
 		});
 	}
 
@@ -91,6 +105,7 @@ frappe.ready(() => {
 				// Sent exactly as received: the server checks Helcim's hash over this text.
 				event_message: typeof event_message === "string" ? event_message : JSON.stringify(event_message),
 			},
+			error_msg: "#helcim-message",
 			callback: (r) => {
 				if (!r.exc && !handle_result(r.message)) {
 					show_message(__("Your payment was received and is being confirmed. You do not need to pay again."), false);
@@ -98,9 +113,8 @@ frappe.ready(() => {
 			},
 		}).fail(() => {
 			// The card was charged, so the Pay button stays disabled: never invite a second payment from here.
-			show_message(
-				__("Your payment was received but could not be confirmed yet. Please do not pay again; contact us if you do not receive a receipt."),
-				true
+			show_failure(
+				__("Your payment was received but could not be confirmed yet. Please do not pay again; contact us if you do not receive a receipt.")
 			);
 		});
 	}

@@ -19,7 +19,8 @@ def get_context(context):
 		request = checkout.get_checkout_request(frappe.form_dict.get("token"))
 		data = utils.get_data(request)
 		settled = checkout.is_settled(request, data)
-	except Exception:
+	except frappe.ValidationError:
+		# Raised for an unknown or expired token and for a cancelled reference document.
 		frappe.redirect_to_message(
 			_("Payment Link Not Available"),
 			_("This payment link is invalid, has expired, or belongs to a cancelled request."),
