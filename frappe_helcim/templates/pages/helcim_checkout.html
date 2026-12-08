@@ -1,0 +1,45 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Payment") }}{% endblock %}
+
+{%- block header -%}
+{% endblock %}
+
+{% block script %}
+<script src="https://secure.helcim.app/helcim-pay/services/start.js"></script>
+<script>{% include "templates/includes/helcim_checkout.js" %}</script>
+{% endblock %}
+
+{%- block page_content -%}
+
+<div id="helcim-checkout" class="mx-auto my-5" style="max-width: 480px;" data-token="{{ token | e }}">
+	<div class="card">
+		<div class="card-body text-center">
+			<p class="text-muted mb-1">{{ title | e }}</p>
+			{% if description %}
+			<h4 class="mb-3">{{ description | e }}</h4>
+			{% endif %}
+			<p class="h2 mb-4">{{ amount | e }}</p>
+
+			{% if can_save_card %}
+			<div class="form-check text-left mb-4">
+				<input class="form-check-input" type="checkbox" id="helcim-save-card">
+				<label class="form-check-label" for="helcim-save-card">
+					{{ _("Save this card and use it to pay my future invoices automatically.") }}
+				</label>
+			</div>
+			{% endif %}
+
+			<button type="button" class="btn btn-primary btn-lg btn-block" id="helcim-pay">
+				{{ _("Pay {0}").format(amount) | e }}
+			</button>
+
+			<p class="mt-3 mb-0" id="helcim-message" role="alert" hidden></p>
+		</div>
+	</div>
+	<p class="text-muted small text-center mt-3">
+		{{ _("Card details are entered on a secure form hosted by Helcim and never reach this site.") }}
+	</p>
+</div>
+
+{% endblock %}

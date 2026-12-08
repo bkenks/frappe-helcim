@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "credentials_section",
+  "api_token",
+  "saved_cards_section",
+  "allow_card_saving",
+  "autopay_section",
+  "enable_autopay",
+  "autopay_invoices",
+  "column_break_autopay",
+  "server_ip_address"
+ ],
+ "fields": [
+  {
+   "fieldname": "credentials_section",
+   "fieldtype": "Section Break",
+   "label": "Credentials"
+  },
+  {
+   "description": "Create one in Helcim under All Tools > Integrations > API Access Configurations. Hosted checkout needs Transaction Processing: Positive Transaction; saved cards also need General: Read & Write.",
+   "fieldname": "api_token",
+   "fieldtype": "Password",
+   "in_list_view": 1,
+   "label": "API Token",
+   "reqd": 1
+  },
+  {
+   "fieldname": "saved_cards_section",
+   "fieldtype": "Section Break",
+   "label": "Saved Cards"
+  },
+  {
+   "default": "1",
+   "description": "Shows a checkbox on the checkout page. A customer who ticks it has their card stored by Helcim and agrees to have future invoices charged to it.",
+   "fieldname": "allow_card_saving",
+   "fieldtype": "Check",
+   "label": "Let Customers Save a Card at Checkout"
+  },
+  {
+   "fieldname": "autopay_section",
+   "fieldtype": "Section Break",
+   "label": "Autopay"
+  },
+  {
+   "default": "0",
+   "description": "When a Payment Request is submitted for a customer who opted in, charge their saved card instead of emailing a payment link. If the charge is refused, the link is emailed.",
+   "fieldname": "enable_autopay",
+   "fieldtype": "Check",
+   "label": "Charge Saved Cards Automatically"
+  },
+  {
+   "depends_on": "eval:doc.enable_autopay",
+   "description": "Submit a Payment Request automatically when these invoices are submitted for a customer who opted in. Leave empty to create Payment Requests yourself.",
+   "fieldname": "autopay_invoices",
+   "fieldtype": "Select",
+   "label": "Request Payment Automatically For",
+   "options": "\nSubscription Invoices\nAll Sales Invoices"
+  },
+  {
+   "fieldname": "column_break_autopay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.enable_autopay",
+   "description": "Helcim requires an IP address on every charge. Automatic charges have no customer present, so this server's public IP address is sent.",
+   "fieldname": "server_ip_address",
+   "fieldtype": "Data",
+   "label": "Server IP Address",
+   "mandatory_depends_on": "eval:doc.enable_autopay"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helcim",
+ "name": "Helcim Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

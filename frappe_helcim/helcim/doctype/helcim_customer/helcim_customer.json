@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "autoname": "field:customer_code",
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_code",
+  "helcim_customer_id",
+  "contact_name",
+  "column_break_party",
+  "party_type",
+  "party",
+  "email",
+  "autopay_section",
+  "autopay_enabled",
+  "column_break_consent",
+  "autopay_consent_at",
+  "autopay_consent_ip",
+  "cards_section",
+  "cards"
+ ],
+ "fields": [
+  {
+   "description": "The customer's code in Helcim.",
+   "fieldname": "customer_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Code",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "helcim_customer_id",
+   "fieldtype": "Data",
+   "label": "Helcim Customer ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "column_break_party",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Party",
+   "options": "party_type",
+   "search_index": 1
+  },
+  {
+   "description": "Identifies the payer when there is no party.",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "search_index": 1
+  },
+  {
+   "fieldname": "autopay_section",
+   "fieldtype": "Section Break",
+   "label": "Autopay"
+  },
+  {
+   "default": "0",
+   "description": "Charge the default card when a Payment Request is submitted for this party. Requires autopay to be enabled in Helcim Settings.",
+   "fieldname": "autopay_enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Autopay Enabled"
+  },
+  {
+   "fieldname": "column_break_consent",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "autopay_consent_at",
+   "fieldtype": "Datetime",
+   "label": "Consent Given At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "autopay_consent_ip",
+   "fieldtype": "Data",
+   "label": "Consent Given From IP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cards_section",
+   "fieldtype": "Section Break",
+   "label": "Saved Cards"
+  },
+  {
+   "description": "A copy of the cards Helcim stores for this customer. Use the Helcim menu to refresh or change them.",
+   "fieldname": "cards",
+   "fieldtype": "Table",
+   "label": "Cards",
+   "options": "Helcim Customer Card",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helcim",
+ "name": "Helcim Customer",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "party,contact_name,email",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "contact_name"
+}

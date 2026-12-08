@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "card_f6l4",
+  "card_expiry",
+  "card_holder_name",
+  "is_default",
+  "helcim_card_id",
+  "card_token"
+ ],
+ "fields": [
+  {
+   "description": "First six and last four digits.",
+   "fieldname": "card_f6l4",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Card Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "card_expiry",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Expiry (MMYY)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "card_holder_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cardholder Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Default",
+   "read_only": 1
+  },
+  {
+   "fieldname": "helcim_card_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Helcim Card ID",
+   "read_only": 1
+  },
+  {
+   "description": "Stands in for the card when charging it. Usable only with this account's API token.",
+   "fieldname": "card_token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Card Token",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helcim",
+ "name": "Helcim Customer Card",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
