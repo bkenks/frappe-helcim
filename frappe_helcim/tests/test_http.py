@@ -46,7 +46,9 @@ class TestCheckoutOverHTTP(HelcimTestCase):
 		self.assertIn("100.00", html)
 		self.assertIn("https://secure.helcim.app/helcim-pay/services/start.js", html)
 		self.assertIn('id="helcim-save-card"', html)
-		self.assertIn("frappe_helcim.checkout.start_checkout", html)  # the page script is inlined
+		# The page script is inlined, and calls its endpoints by path so a proxy can allow just these.
+		self.assertIn(f'"{START}"', html)
+		self.assertIn(f'"{CONFIRM}"', html)
 		# Values from the reference document are escaped.
 		self.assertIn("Payment Request for &lt;b&gt;INV-1&lt;/b&gt;", html)
 		self.assertNotIn("<b>INV-1</b>", html)

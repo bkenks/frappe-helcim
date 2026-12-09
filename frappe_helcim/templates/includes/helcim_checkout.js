@@ -10,6 +10,11 @@ frappe.ready(() => {
 	const message = document.getElementById("helcim-message");
 	const pay_label = pay_button.textContent;
 
+	// Called by path rather than through frappe.call's default of posting to the site root, so a reverse
+	// proxy that puts the site behind a login can let exactly these two endpoints through for guests.
+	const START_URL = "/api/method/frappe_helcim.checkout.start_checkout";
+	const CONFIRM_URL = "/api/method/frappe_helcim.checkout.confirm_payment";
+
 	let checkout_token = null;
 	let confirming = false;
 
@@ -60,7 +65,7 @@ frappe.ready(() => {
 		set_busy(true, __("Opening secure payment form..."));
 
 		frappe.call({
-			method: "frappe_helcim.checkout.start_checkout",
+			url: START_URL,
 			type: "POST",
 			args: { token: token, save_card: save_card && save_card.checked ? 1 : 0 },
 			error_msg: "#helcim-message",
@@ -98,7 +103,7 @@ frappe.ready(() => {
 		set_busy(true, __("Confirming your payment..."));
 
 		frappe.call({
-			method: "frappe_helcim.checkout.confirm_payment",
+			url: CONFIRM_URL,
 			type: "POST",
 			args: {
 				token: token,
